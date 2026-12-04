@@ -3,9 +3,8 @@ import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { Mail, Linkedin, Github, Send, ShieldCheck } from 'lucide-react';
+import { Mail, Linkedin, Github, Send } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
-import { captureContactConsent, PRIVACYLEDGER_CONFIG } from '../lib/privacyledger';
 import '../styles/contact.css';
 
 const Contact = ({ isVisible }) => {
@@ -15,7 +14,6 @@ const Contact = ({ isVisible }) => {
     email: '',
     message: '',
   });
-  const [consentAccepted, setConsentAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
@@ -27,44 +25,42 @@ const Contact = ({ isVisible }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!consentAccepted) {
-      toast({
-        title: 'Consent Required',
-        description: 'Please accept the DPDPA consent notice before submitting.',
-        variant: 'destructive',
-      });
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
-      const consentReceipt = await captureContactConsent({
-        name: formData.name,
-        email: formData.email,
+      const baseUrl = process.env.REACT_APP_BACKEND_URL;
+      if (!baseUrl) {
+        throw new Error('Backend URL is not configured');
+      }
+
+      const response = await fetch(`${baseUrl}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
 
-      // Optionally forward message to custom backend when deployed outside localhost.
-      const baseUrl = process.env.REACT_APP_BACKEND_URL;
-      const isLocalhost = !baseUrl || baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1');
-      if (!isLocalhost) {
-        await fetch(`${baseUrl}/api/contact`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData),
-        }).catch(() => {});
+      if (!response.ok) {
+        let errorMessage = 'Failed to send message';
+        try {
+          const errorData = await response.json();
+          errorMessage = errorData?.detail || errorMessage;
+        } catch {
+          // ignore JSON parse errors
+        }
+        throw new Error(errorMessage);
       }
 
       toast({
-        title: 'Message & Consent Recorded',
-        description: `Consent logged in PrivacyLedger (Ledger ID: ${consentReceipt.ledger_id.slice(0, 8)}...). Thank you for reaching out!`,
+        title: 'Message Sent!',
+        description: "Thank you for reaching out. I'll get back to you soon!",
       });
       setFormData({ name: '', email: '', message: '' });
-      setConsentAccepted(false);
     } catch (err) {
       toast({
-        title: 'Submission Failed',
-        description: err?.message || 'Could not record your consent/message.',
+        title: 'Message Failed',
+        description: err?.message || 'Something went wrong while sending your message.',
         variant: 'destructive',
       });
     } finally {
@@ -180,49 +176,10 @@ const Contact = ({ isVisible }) => {
                 />
               </div>
 
-              <div className="consent-checkbox-group">
-                <label className="consent-checkbox-label">
-                  <input
-                    type="checkbox"
-                    checked={consentAccepted}
-                    onChange={(e) => setConsentAccepted(e.target.checked)}
-                    required
-                    className="consent-checkbox-input"
-                  />
-                  <span>
-                    I consent to Naveen Kumar K M processing my name and email to respond to my inquiry. Consent is captured in{' '}
-                    <a
-                      href={PRIVACYLEDGER_CONFIG.collectionPointFormUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="consent-inline-link"
-                    >
-                      PrivacyLedger
-                    </a>
-                    .
-                  </span>
-                </label>
-                <div className="consent-rights-hint">
-                  <ShieldCheck size={14} />
-                  <span>
-                    Manage or withdraw data anytime via the{' '}
-                    <a
-                      href={PRIVACYLEDGER_CONFIG.rightsPortalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="consent-inline-link"
-                    >
-                      Privacy Rights Portal
-                    </a>
-                    .
-                  </span>
-                </div>
-              </div>
-
               <Button
                 type="submit"
                 size="lg"
-                disabled={isSubmitting || !consentAccepted}
+                disabled={isSubmitting}
                 className="submit-btn"
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
