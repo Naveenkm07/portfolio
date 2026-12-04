@@ -1,8 +1,11 @@
 import React from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, ShieldCheck } from 'lucide-react';
+import { useToast } from '../hooks/use-toast';
+import { openCookiePreferences, PRIVACYLEDGER_CONFIG } from '../lib/privacyledger';
 import '../styles/footer.css';
 
 const Footer = () => {
+  const { toast } = useToast();
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
@@ -64,6 +67,53 @@ const Footer = () => {
                   {link.label}
                 </a>
               ))}
+            </div>
+          </div>
+
+          <div className="footer-section">
+            <h4 className="footer-heading">Privacy &amp; Compliance</h4>
+            <div className="footer-links">
+              <button
+                type="button"
+                className="footer-link footer-link-btn"
+                onClick={() => {
+                  const opened = openCookiePreferences();
+                  if (!opened) {
+                    toast({
+                      title: 'Cookie Banner Active',
+                      description:
+                        'Use the PrivacyLedger cookie banner at the bottom-right to customize or accept cookies.',
+                    });
+                  }
+                }}
+              >
+                Cookie Preferences
+              </button>
+              <a
+                href={PRIVACYLEDGER_CONFIG.collectionPointFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                Consent Preferences Form
+              </a>
+              <a
+                href={PRIVACYLEDGER_CONFIG.dsrFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                Submit Privacy / DSR Request
+              </a>
+              <a
+                href={PRIVACYLEDGER_CONFIG.rightsPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link footer-privacy-badge"
+              >
+                <ShieldCheck size={14} />
+                <span>Data Principal Rights Portal</span>
+              </a>
             </div>
           </div>
 

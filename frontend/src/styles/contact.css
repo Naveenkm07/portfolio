@@ -219,6 +219,67 @@
   min-height: 120px;
 }
 
+.consent-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: rgba(17, 34, 64, 0.45);
+  border: 1px solid rgba(100, 255, 218, 0.18);
+}
+
+[data-theme="light"] .consent-checkbox-group {
+  background: rgba(75, 45, 127, 0.04);
+  border-color: rgba(75, 45, 127, 0.2);
+}
+
+.consent-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #ccd6f6;
+  cursor: pointer;
+}
+
+[data-theme="light"] .consent-checkbox-label {
+  color: #1e293b;
+}
+
+.consent-checkbox-input {
+  margin-top: 0.2rem;
+  accent-color: #64ffda;
+  cursor: pointer;
+}
+
+[data-theme="light"] .consent-checkbox-input {
+  accent-color: #4B2D7F;
+}
+
+.consent-rights-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: #8892b0;
+  padding-left: 1.45rem;
+}
+
+[data-theme="light"] .consent-rights-hint {
+  color: #475569;
+}
+
+.consent-inline-link {
+  color: #64ffda;
+  text-decoration: underline;
+}
+
+[data-theme="light"] .consent-inline-link {
+  color: #4B2D7F;
+}
+
 .submit-btn {
   background: linear-gradient(135deg, #64ffda 0%, #00d4ff 100%);
   color: #0a192f;
