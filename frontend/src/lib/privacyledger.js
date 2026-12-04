@@ -22,9 +22,10 @@ export async function captureContactConsent({ name, email }) {
     },
     body: JSON.stringify({
       collection_point_id: PRIVACYLEDGER_CONFIG.contactCollectionPointId,
-      data_principal_identifier: email,
+      user_identifier: email,
       region: 'GLOBAL',
       source: 'portfolio-contact-form',
+      ip_address: '',
       user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
       referrer: typeof window !== 'undefined' ? window.location.href : '',
       data_elements: {
@@ -43,7 +44,11 @@ export async function captureContactConsent({ name, email }) {
     let detail = `Consent intake failed (${response.status})`;
     try {
       const errBody = await response.json();
-      detail = errBody?.detail || detail;
+      if (typeof errBody?.detail === 'string') {
+        detail = errBody.detail;
+      } else if (Array.isArray(errBody?.detail) && errBody.detail.length > 0) {
+        detail = errBody.detail.map((d) => d.msg || JSON.stringify(d)).join('; ');
+      }
     } catch {
       // ignore non-JSON error body
     }
