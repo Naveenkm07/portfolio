@@ -7,6 +7,18 @@ import '../styles/experience.css';
 const Experience = ({ isVisible }) => {
   const experiences = [
     {
+      role: 'QA & Cloud DevOps Intern',
+      company: 'PrivacyLedger',
+      duration: 'Present',
+      type: 'Current Internship',
+      achievements: [
+        'Automated end-to-end Playwright test suites and API contract validations for DPDPA privacy workflows and enterprise data discovery connectors',
+        'Provisioned self-managed Kubernetes (kubeadm) clusters on Microsoft Azure using Terraform modules and private networking',
+        'Validated consent management, cookie compliance, and data principal rights (DPRR) integrations across staging environments',
+      ],
+      icon: <Briefcase size={24} />,
+    },
+    {
       role: 'AI/ML Intern',
       company: 'Ember Quest',
       duration: '4 Months',
