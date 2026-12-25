@@ -33,14 +33,6 @@ const Certifications = ({ isVisible }) => {
       link: '/Crystallize.jpg',
     },
     {
-      title: 'Internship Complition Certificate',
-      organization: 'Hindustan Aeronautics Limited',
-      date: '2023',
-      description: 'Completed hands-on internship at HAL gaining practical exposure to aerospace systems and industrial engineering workflows.',
-      imageUrl: '/hal-cert.jpg',
-      link: '#',
-    },
-    {
       title: 'Developer and Technology Job Simulation',
       organization: 'Accenture / Forage',
       date: 'August 23rd, 2025',
