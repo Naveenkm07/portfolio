@@ -10,9 +10,11 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Tilt from 'react-parallax-tilt';
+import { useFinePointer } from '../hooks/use-fine-pointer';
 import '../styles/skills.css';
 
 const Skills = ({ isVisible }) => {
+  const isFinePointer = useFinePointer();
   const skillCategories = [
     {
       category: 'Programming Languages',
@@ -83,17 +85,18 @@ const Skills = ({ isVisible }) => {
           className="skills-grid"
           initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
           whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           {skillCategories.map((category, index) => (
             <Tilt
               key={index}
-              glareEnable={true}
+              tiltEnable={isFinePointer}
+              glareEnable={isFinePointer}
               glareMaxOpacity={0.15}
               glareColor="#ffffff"
               glarePosition="all"
-              scale={1.05}
+              scale={isFinePointer ? 1.05 : 1}
               transitionSpeed={1500}
               tiltMaxAngleX={15}
               tiltMaxAngleY={15}

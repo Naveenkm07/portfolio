@@ -21,6 +21,7 @@
 }
 
 .contact-info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -55,10 +56,11 @@
 }
 
 .contact-item {
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem;
+  gap: 1.25rem;
+  padding: 1.25rem;
   background: rgba(10, 25, 47, 0.5);
   border: 1px solid rgba(100, 255, 218, 0.1);
   border-radius: 12px;
@@ -112,6 +114,8 @@
 }
 
 .contact-text {
+  min-width: 0;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -128,9 +132,10 @@
 }
 
 .contact-value {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #ccd6f6;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 [data-theme="light"] .contact-value {
@@ -138,6 +143,7 @@
 }
 
 .contact-form-card {
+  min-width: 0;
   background: linear-gradient(145deg, rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.5));
   border: 1px solid rgba(100, 255, 218, 0.15);
   padding: 3rem;
@@ -252,10 +258,42 @@
 
 @media (max-width: 768px) {
   .contact {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1rem;
+  }
+
+  .contact-content {
+    margin-top: 1.5rem;
+    gap: 2rem;
+  }
+
+  .contact-info-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-info-description {
+    font-size: 1rem;
+  }
+
+  .contact-item {
+    padding: 1rem;
+    gap: 0.875rem;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contact-value {
+    font-size: 0.95rem;
   }
 
   .contact-form-card {
-    padding: 2rem;
+    padding: 1.35rem;
+  }
+
+  .submit-btn {
+    min-height: 48px;
   }
 }

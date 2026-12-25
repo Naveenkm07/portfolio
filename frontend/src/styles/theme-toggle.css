@@ -1,8 +1,11 @@
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.9rem;
   background: rgba(100, 255, 218, 0.1);
   border: 1px solid rgba(100, 255, 218, 0.3);
   border-radius: 8px;
@@ -45,4 +48,14 @@
 [data-theme="light"] .theme-toggle:hover {
   background: rgba(178, 54, 138, 0.12);
   border-color: rgba(178, 54, 138, 0.35);
+}
+
+@media (max-width: 420px) {
+  .theme-toggle {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .theme-label {
+    display: none;
+  }
 }

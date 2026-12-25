@@ -3,9 +3,11 @@ import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Github, ExternalLink } from 'lucide-react';
 import Tilt from 'react-parallax-tilt';
+import { useFinePointer } from '../hooks/use-fine-pointer';
 import '../styles/projects.css';
 
 const Projects = ({ isVisible }) => {
+  const isFinePointer = useFinePointer();
   const projects = [
     {
       title: 'Personal Data Manager',
@@ -69,11 +71,12 @@ const Projects = ({ isVisible }) => {
           {projects.map((project, index) => (
             <Tilt 
               key={index}
-              glareEnable={true}
+              tiltEnable={isFinePointer}
+              glareEnable={isFinePointer}
               glareMaxOpacity={0.15}
               glareColor="#ffffff"
               glarePosition="all"
-              scale={1.02}
+              scale={isFinePointer ? 1.02 : 1}
               transitionSpeed={1500}
               tiltMaxAngleX={10}
               tiltMaxAngleY={10}

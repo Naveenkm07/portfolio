@@ -19,6 +19,7 @@
 }
 
 .project-card {
+  min-width: 0;
   background: linear-gradient(145deg, rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.5));
   border: 1px solid rgba(100, 255, 218, 0.15);
   padding: 2.5rem;
@@ -193,14 +194,38 @@
 
 @media (max-width: 768px) {
   .projects {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1rem;
+  }
+
+  .projects-grid {
+    gap: 1.5rem;
   }
 
   .project-card {
-    padding: 2rem;
+    padding: 1.35rem;
   }
 
   .project-title {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
+  }
+
+  .project-subtitle {
+    font-size: 1rem;
+  }
+
+  .project-description {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .project-features {
+    padding: 1.1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-links button {
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -97,6 +97,7 @@
 }
 
 .timeline-card {
+  min-width: 0;
   background: linear-gradient(145deg, rgba(17, 34, 64, 0.6), rgba(17, 34, 64, 0.3));
   border: 1px solid rgba(100, 255, 218, 0.15);
   padding: 2.5rem;
@@ -157,11 +158,15 @@
   gap: 1rem;
 }
 
+.timeline-heading {
+  min-width: 0;
+}
+
 .timeline-role {
   font-size: 1.6rem;
   font-weight: 700;
   color: #ccd6f6;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
   font-family: 'IBM Plex Sans', sans-serif;
 }
 
@@ -175,11 +180,25 @@
   font-weight: 500;
 }
 
+.timeline-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: #8892b0;
+}
+
+[data-theme="light"] .timeline-location {
+  color: #475569;
+}
+
 .timeline-badge {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   color: #64ffda;
+  flex-wrap: wrap;
 }
 
 .certificate-link {
@@ -254,7 +273,16 @@
 
 @media (max-width: 768px) {
   .experience {
-    padding: 4rem 1.5rem;
+    padding: 4rem 1.25rem;
+  }
+
+  .timeline {
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .timeline-glowing-path {
+    left: 25px;
   }
 
   .timeline-item {
@@ -268,10 +296,67 @@
   }
 
   .timeline-card {
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   .timeline-role {
-    font-size: 1.4rem;
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .experience {
+    padding: 3.5rem 1rem;
+  }
+
+  .timeline-glowing-path {
+    display: none;
+  }
+
+  .timeline {
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .timeline-marker {
+    display: none;
+  }
+
+  .timeline-card {
+    padding: 1.25rem;
+    border-left: 3px solid #64ffda;
+  }
+
+  [data-theme="light"] .timeline-card {
+    border-left: 3px solid #4B2D7F;
+  }
+
+  .timeline-role {
+    font-size: 1.22rem;
+  }
+
+  .timeline-company {
+    font-size: 1.05rem;
+  }
+
+  .timeline-type {
+    margin-bottom: 1rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .timeline-achievements {
+    gap: 0.75rem;
+  }
+
+  .timeline-achievements li {
+    font-size: 0.94rem;
+    line-height: 1.55;
+    padding-left: 1.25rem;
   }
 }

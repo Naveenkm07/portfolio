@@ -2,9 +2,11 @@ import React from 'react';
 import { Card } from './ui/card';
 import { Calendar, ArrowRight } from 'lucide-react';
 import Tilt from 'react-parallax-tilt';
+import { useFinePointer } from '../hooks/use-fine-pointer';
 import '../styles/certifications.css';
 
 const Certifications = ({ isVisible }) => {
+  const isFinePointer = useFinePointer();
   const certifications = [
     {
       title: 'Software Engineering Job Simulation',
@@ -71,11 +73,12 @@ const Certifications = ({ isVisible }) => {
           {certifications.map((cert, index) => (
             <Tilt 
               key={index}
-              glareEnable={true}
+              tiltEnable={isFinePointer}
+              glareEnable={isFinePointer}
               glareMaxOpacity={0.15}
               glareColor="#ffffff"
               glarePosition="all"
-              scale={1.02}
+              scale={isFinePointer ? 1.02 : 1}
               transitionSpeed={1500}
               tiltMaxAngleX={8}
               tiltMaxAngleY={8}

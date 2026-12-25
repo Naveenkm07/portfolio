@@ -3,6 +3,7 @@ import { Button } from './ui/button';
 import { Github, Instagram, Linkedin, Download, ChevronRight } from 'lucide-react';
 import Tilt from 'react-parallax-tilt';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useFinePointer } from '../hooks/use-fine-pointer';
 
 import '../styles/hero.css';
 
@@ -29,6 +30,7 @@ const titles = [
 const Hero = ({ isVisible }) => {
   const nameRef = useRef(null);
   const [titleIndex, setTitleIndex] = useState(0);
+  const isFinePointer = useFinePointer();
 
   useEffect(() => {
     if (isVisible && nameRef.current) {
@@ -54,10 +56,21 @@ const Hero = ({ isVisible }) => {
   };
 
   const renderAnimatedName = (name) => {
-    return name.split('').map((char, index) => (
-      <span key={index} className="letter" style={{ display: 'inline-block' }}>
-        {char === ' ' ? '\u00A0' : char}
-      </span>
+    let charOffset = 0;
+    return name.split(' ').map((word, wordIdx, words) => (
+      <React.Fragment key={wordIdx}>
+        <span className="hero-word" style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+          {word.split('').map((char) => {
+            const key = charOffset++;
+            return (
+              <span key={key} className="letter" style={{ display: 'inline-block' }}>
+                {char}
+              </span>
+            );
+          })}
+        </span>
+        {wordIdx < words.length - 1 && ' '}
+      </React.Fragment>
     ));
   };
 
@@ -127,30 +140,34 @@ const Hero = ({ isVisible }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
+                aria-label="GitHub"
               >
-                <Github size={24} />
+                <Github size={24} aria-hidden="true" />
               </a>
               <a
                 href="https://instagram.com/naveen.techie"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
+                aria-label="Instagram"
               >
-                <Instagram size={24} />
+                <Instagram size={24} aria-hidden="true" />
               </a>
               <a
                 href="https://www.linkedin.com/in/naveenkm07/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
+                aria-label="LinkedIn"
               >
-                <Linkedin size={24} />
+                <Linkedin size={24} aria-hidden="true" />
               </a>
               <a
                 href="https://leetcode.com/u/Naveenkm07/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-link"
+                aria-label="LeetCode"
               >
                 <LeetCodeIcon size={24} />
               </a>
@@ -159,18 +176,21 @@ const Hero = ({ isVisible }) => {
 
           <div className="hero-image">
             <Tilt
+              tiltEnable={isFinePointer}
               tiltMaxAngleX={12}
               tiltMaxAngleY={12}
               perspective={1000}
-              scale={1.05}
+              scale={isFinePointer ? 1.05 : 1}
               transitionSpeed={2000}
-              gyroscope={true}
+              gyroscope={false}
               className="image-wrapper"
             >
               <img
                 src="/phot.jpg"
                 alt="Naveen Kumar K M"
                 className="profile-image"
+                width="1024"
+                height="1024"
               />
               <div className="image-border"></div>
             </Tilt>

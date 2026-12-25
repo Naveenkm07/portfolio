@@ -15,7 +15,7 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 2rem;
 }
 
@@ -119,10 +119,24 @@
 
 @media (max-width: 768px) {
   .skills {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1rem;
   }
 
   .skills-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    padding: 1.35rem;
+  }
+
+  .skill-category {
+    font-size: 1.15rem;
+  }
+
+  .skill-tag {
+    font-size: 0.85rem;
+    padding: 0.42rem 0.8rem;
   }
 }

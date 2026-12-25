@@ -15,7 +15,7 @@
 
 .achievements-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 2rem;
 }
 
@@ -170,10 +170,23 @@
 
 @media (max-width: 768px) {
   .achievements {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1rem;
   }
 
   .achievements-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .achievement-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .achievement-title {
+    font-size: 1.15rem;
+  }
+
+  .achievement-description {
+    font-size: 0.95rem;
   }
 }

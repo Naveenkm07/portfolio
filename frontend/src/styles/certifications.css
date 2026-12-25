@@ -15,12 +15,13 @@
 
 .certifications-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   gap: 2.5rem;
   margin-top: 3rem;
 }
 
 .cert-card {
+  min-width: 0;
   background: linear-gradient(145deg, rgba(17, 34, 64, 0.8), rgba(17, 34, 64, 0.5));
   border: 1px solid rgba(100, 255, 218, 0.1);
   border-radius: 12px;
@@ -154,10 +155,28 @@
 
 @media (max-width: 768px) {
   .certifications {
-    padding: 4rem 1.5rem;
+    padding: 3.5rem 1rem;
   }
-  
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
   .cert-image-container {
     height: 180px;
+  }
+
+  .cert-content {
+    padding: 1.25rem;
+  }
+
+  .cert-title {
+    font-size: 1.15rem;
+  }
+
+  .cert-link {
+    min-height: 44px;
   }
 }

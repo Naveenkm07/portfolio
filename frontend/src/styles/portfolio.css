@@ -26,6 +26,23 @@
 /* Smooth Scrolling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 /* Section Animations */
@@ -58,11 +75,11 @@ section:nth-of-type(even) {
 /* Common Section Styles */
 .section-header {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: clamp(2rem, 1.5rem + 2.5vw, 4rem);
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
   font-weight: 700;
   color: #ccd6f6;
   margin-bottom: 1rem;
@@ -86,7 +103,7 @@ section:nth-of-type(even) {
 }
 
 .section-subtitle {
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.4vw, 1.1rem);
   color: #8892b0;
   max-width: 600px;
   margin: 0 auto;
@@ -118,4 +135,17 @@ section:nth-of-type(even) {
 
 [data-theme="light"] .highlight {
   color: #B2368A;
+}
+
+@media (hover: none) {
+  .timeline-card:hover,
+  .education-card:hover,
+  .contact-item:hover,
+  .project-card:hover,
+  .skill-card:hover,
+  .cert-card:hover,
+  .achievement-card:hover,
+  .highlight-card:hover {
+    transform: none;
+  }
 }

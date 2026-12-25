@@ -76,6 +76,7 @@
 }
 
 .education-card {
+  min-width: 0;
   background: linear-gradient(145deg, rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.5));
   border: 1px solid rgba(0, 212, 255, 0.15);
   padding: 2.5rem;
@@ -238,7 +239,12 @@
 
 @media (max-width: 768px) {
   .education {
-    padding: 4rem 1.5rem;
+    padding: 4rem 1.25rem;
+  }
+
+  .education-timeline {
+    gap: 2rem;
+    margin-top: 2rem;
   }
 
   .education-item {
@@ -252,7 +258,7 @@
   }
 
   .education-card {
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   .education-degree {
@@ -262,5 +268,48 @@
   .education-details {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .education {
+    padding: 3.5rem 1rem;
+  }
+
+  .education-timeline {
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .education-item {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .education-marker {
+    display: none;
+  }
+
+  .education-card {
+    padding: 1.25rem;
+    border-left: 3px solid #00d4ff;
+  }
+
+  [data-theme="light"] .education-card {
+    border-left: 3px solid #4B2D7F;
+  }
+
+  .education-degree {
+    font-size: 1.12rem;
+  }
+
+  .education-institution {
+    font-size: 1rem;
+  }
+
+  .education-score-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
